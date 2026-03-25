@@ -1,0 +1,415 @@
+:root {
+  color-scheme: light dark;
+}
+
+.sc-app {
+  min-height: 100svh;
+  background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(170, 59, 255, 0.18), transparent 55%),
+    radial-gradient(1000px 700px at 90% 20%, rgba(124, 58, 237, 0.14), transparent 55%),
+    radial-gradient(900px 600px at 40% 90%, rgba(34, 211, 238, 0.12), transparent 60%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 40%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .sc-app {
+    background:
+      radial-gradient(1200px 800px at 10% 10%, rgba(192, 132, 252, 0.18), transparent 55%),
+      radial-gradient(1000px 700px at 90% 20%, rgba(99, 102, 241, 0.14), transparent 55%),
+      radial-gradient(900px 600px at 40% 90%, rgba(34, 211, 238, 0.12), transparent 60%),
+      linear-gradient(to bottom, rgba(22, 23, 29, 0.8), rgba(22, 23, 29, 0) 45%);
+  }
+}
+
+.sc-shell {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+  box-sizing: border-box;
+}
+
+.sc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.sc-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sc-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, rgba(170, 59, 255, 0.9), rgba(170, 59, 255, 0.15) 60%, transparent 75%),
+    linear-gradient(135deg, rgba(170, 59, 255, 0.65), rgba(34, 211, 238, 0.25));
+  border: 1px solid color-mix(in oklab, var(--accent-border) 35%, var(--border));
+  box-shadow: 0 16px 30px rgba(170, 59, 255, 0.18);
+}
+
+.sc-brand-title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-family: var(--heading);
+  font-size: 18px;
+  color: var(--text-h);
+}
+
+.sc-brand-sub {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 75%, transparent);
+  margin-top: 2px;
+}
+
+.sc-navrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sc-tab {
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  font-weight: 540;
+  font-size: 13px;
+}
+
+.sc-tab:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--border) 60%, transparent);
+  background: color-mix(in oklab, var(--social-bg) 45%, transparent);
+}
+
+.sc-tab[data-active='true'] {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--text-h);
+}
+
+.sc-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (min-width: 1000px) {
+  .sc-layout {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+  }
+}
+
+.sc-sidebar {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .sc-sidebar {
+    display: block;
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.sc-sidebar-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+.sc-sidebar-section {
+  margin-bottom: 10px;
+}
+
+.sc-hlabel {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 70%, transparent);
+  margin-bottom: 8px;
+}
+
+.sc-pillrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sc-pill {
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.sc-main {
+  min-width: 0;
+}
+
+.sc-grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .sc-grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sc-grid3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .sc-grid3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sc-card {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--bg) 84%, transparent);
+  box-shadow: var(--shadow);
+  padding: 14px 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sc-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    radial-gradient(500px 120px at 10% 0%, rgba(170, 59, 255, 0.14), transparent 60%),
+    radial-gradient(400px 160px at 90% 10%, rgba(34, 211, 238, 0.12), transparent 65%);
+  opacity: 0.9;
+}
+
+.sc-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sc-card-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sc-card-title h3 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--text-h);
+  font-weight: 650;
+}
+
+.sc-card-sub {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 68%, transparent);
+}
+
+.sc-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--social-bg) 45%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+}
+
+.sc-metric .value {
+  font-size: 24px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  color: var(--text-h);
+}
+
+.sc-metric .label {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 70%, transparent);
+  margin-top: 2px;
+}
+
+.sc-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sc-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 850px) {
+  .sc-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sc-form .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sc-label {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 70%, transparent);
+}
+
+.sc-input, .sc-select, .sc-textarea {
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  background: color-mix(in oklab, var(--bg) 90%, transparent);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sc-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.sc-input:focus, .sc-select:focus, .sc-textarea:focus {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px rgba(170, 59, 255, 0.16);
+}
+
+.sc-btnrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.sc-btn {
+  cursor: pointer;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  padding: 10px 14px;
+  background: color-mix(in oklab, var(--bg) 80%, transparent);
+  color: var(--text-h);
+  font-weight: 630;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.sc-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in oklab, var(--accent-border) 50%, var(--border));
+}
+
+.sc-btnPrimary {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.sc-help {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 68%, transparent);
+  line-height: 1.4;
+}
+
+.sc-list {
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sc-li {
+  padding: 10px 10px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--bg) 84%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.sc-hr {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
+}
+
+.sc-kpiRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sc-kpi {
+  padding: 12px 12px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--social-bg) 42%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+}
+
+.sc-kpi .k {
+  font-size: 12px;
+  color: color-mix(in oklab, var(--text) 72%, transparent);
+}
+
+.sc-kpi .v {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 740;
+  color: var(--text-h);
+  letter-spacing: -0.03em;
+}
+
+.sc-toast {
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--accent-border) 40%, var(--border));
+  background: color-mix(in oklab, var(--accent-bg) 55%, transparent);
+  padding: 10px 12px;
+  color: var(--text-h);
+  font-size: 13px;
+}
+
